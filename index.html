@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Barbearia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Agendamento Barbearia ✂️</h1>
+    </header>
+    <main>
+        <div class="schedule-config">
+            <h2>Configuração da Agenda 📅</h2>
+            <label for="agenda-end-date">Agenda Aberta Até o Dia:</label>
+            <input type="date" id="agenda-end-date">
+            <button onclick="updateScheduleRange()">Definir Agenda</button>
+            <p style="margin-top: 10px;">*Por padrão, a agenda está aberta apenas para hoje.</p>
+        </div>
+
+        <div class="schedule-container">
+            <h2>Horários Disponíveis</h2>
+            <div id="schedule-calendar"> 
+                </div>
+            <p id="no-times-message" class="hidden">Não há horários disponíveis no período configurado.</p>
+        </div>
+        
+        <div id="booking-form" class="hidden">
+            <h2>Confirmar Agendamento</h2>
+            <p>Horário selecionado: <strong id="selected-time"></strong></p>
+            <form id="appointment-form">
+                <label for="client-name">Seu Nome:</label>
+                <input type="text" id="client-name" required>
+                
+                <label for="client-phone">Seu WhatsApp (apenas números):</label>
+                <input type="tel" id="client-phone" pattern="[0-9]{10,15}" required>
+                
+                <button type="submit">Confirmar Agendamento</button>
+            </form>
+        </div>
+
+        <div id="confirmation-message" class="hidden">
+            <h2>✅ Agendamento Confirmado!</h2>
+            <p>Seu horário foi agendado com sucesso. O barbeiro foi notificado (simulado) com a lista atualizada.</p>
+        </div>
+
+        <a href="index.html" class="schedule-button" role="button">
+    💈 Agendar Horário Agora
+</a>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
